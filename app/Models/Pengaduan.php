@@ -5,8 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Pengaduan extends Model
-{
+class Pengaduan extends Model {
     protected $fillable = [
         'user_id',
         'isi_laporan',
@@ -17,27 +16,21 @@ class Pengaduan extends Model
         'petugas_id',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'tgl_tanggapan' => 'datetime',
-        ];
-    }
+    protected $casts = [
+        'tgl_tanggapan' => 'datetime',
+    ];
 
     // Relasi ke pelapor (masyarakat)
-    public function pelapor(): BelongsTo
-    {
+    public function pelapor(): BelongsTo {
         return $this->belongsTo(User::class, 'user_id');
     }
 
     // Relasi ke petugas yang menangani
-    public function petugas(): BelongsTo
-    {
+    public function petugas(): BelongsTo {
         return $this->belongsTo(User::class, 'petugas_id');
     }
 
-    public function getStatusBadgeAttribute(): string
-    {
+    public function getStatusBadgeAttribute(): string {
         return match ($this->status) {
             'menunggu' => '<span class="badge bg-danger">Menunggu</span>',
             'proses'   => '<span class="badge bg-warning text-dark">Proses</span>',

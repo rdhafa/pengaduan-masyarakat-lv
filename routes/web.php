@@ -45,4 +45,5 @@ Route::middleware(['auth', 'role:petugas'])->prefix('petugas')->name('petugas.')
     Route::post('/pengaduan/{pengaduan}/verifikasi',    [PetugasController::class, 'verifikasi'])->name('pengaduan.verifikasi');
     Route::post('/pengaduan/{pengaduan}/tanggapi',      [PetugasController::class, 'tanggapi'])->name('pengaduan.tanggapi');
     Route::delete('/pengaduan/{pengaduan}',             [PetugasController::class, 'destroy'])->name('pengaduan.destroy');
+    Route::get('/pengaduan/{pengaduan}/print',          [PetugasController::class, 'print'])->name('pengaduan.print');
 });

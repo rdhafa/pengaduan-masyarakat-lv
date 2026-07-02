@@ -109,6 +109,11 @@
                                     <i class="bi bi-trash"></i> Hapus
                                 </button>
                             </form>
+                            <a href="{{ route('petugas.pengaduan.print', $p) }}"
+                            target="_blank"
+                            class="btn btn-sm btn-outline-secondary w-100 mt-1">
+                                <i class="bi bi-printer"></i> Print
+                            </a>
                         </td>
                     </tr>
 

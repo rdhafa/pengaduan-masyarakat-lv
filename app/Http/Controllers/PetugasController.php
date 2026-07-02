@@ -7,11 +7,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class PetugasController extends Controller
-{
+class PetugasController extends Controller {
     // Dashboard petugas — semua pengaduan dari seluruh masyarakat
-    public function dashboard()
-    {
+    public function dashboard() {
         $pengaduans   = Pengaduan::with('pelapor', 'petugas')->latest()->get();
         $totalMasyarakat = User::where('role', 'masyarakat')->count();
         $stats = [
@@ -23,15 +21,13 @@ class PetugasController extends Controller
     }
 
     // Daftar akun masyarakat (hanya read — sesuai spesifikasi admin)
-    public function akunMasyarakat()
-    {
+    public function akunMasyarakat() {
         $masyarakat = User::where('role', 'masyarakat')->latest()->get();
         return view('petugas.akun_masyarakat', compact('masyarakat'));
     }
 
     // Verifikasi: ubah status pengaduan
-    public function verifikasi(Request $request, Pengaduan $pengaduan)
-    {
+    public function verifikasi(Request $request, Pengaduan $pengaduan) {
         $request->validate([
             'status' => ['required', 'in:menunggu,proses,selesai'],
         ]);
@@ -45,8 +41,7 @@ class PetugasController extends Controller
     }
 
     // Kirim/ubah tanggapan petugas
-    public function tanggapi(Request $request, Pengaduan $pengaduan)
-    {
+    public function tanggapi(Request $request, Pengaduan $pengaduan) {
         $request->validate([
             'tanggapan' => ['required', 'string', 'min:5'],
         ], [
@@ -63,10 +58,14 @@ class PetugasController extends Controller
     }
 
     // Hapus pengaduan (admin/petugas bisa hapus semua)
-    public function destroy(Pengaduan $pengaduan)
-    {
+    public function destroy(Pengaduan $pengaduan) {
         \Illuminate\Support\Facades\Storage::disk('public')->delete($pengaduan->foto);
         $pengaduan->delete();
         return back()->with('success', 'Pengaduan berhasil dihapus.');
+    }
+
+    public function print(Pengaduan $pengaduan) {
+        $pengaduan->load('pelapor', 'petugas');
+        return view('petugas.print_laporan', compact('pengaduan'));
     }
 }
