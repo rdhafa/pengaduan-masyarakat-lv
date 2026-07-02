@@ -13,7 +13,7 @@
             --pm-hijau-muda: #28a45a;
             --pm-bg: #f0f4f1;
         }
-        body { background-color: var(--pm-bg); font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--pm-bg); font-family: 'Segoe UI', sans-serif; background-image: url('{{ asset('storage/img/sawah2.jpg') }}'); background-size: cover; background-position: center; background-attachment: fixed; }
         .navbar-pm { background-color: var(--pm-hijau); }
         .navbar-pm .navbar-brand, .navbar-pm .nav-link { color: #fff !important; }
         .navbar-pm .nav-link:hover { color: #c8f0d8 !important; }
